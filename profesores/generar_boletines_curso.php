@@ -45,6 +45,9 @@ $generados = 0;
 $omitidos = 0;
 
 if ($curso) {
+    // Lo que sigue tarda (un PDF por estudiante) y no escribe en la sesión:
+    // se libera su candado para no congelar las demás pestañas del profesor.
+    session_write_close();
     $ests = $conexion->prepare("SELECT id, nombre, documento FROM estudiantes WHERE curso_id = ? ORDER BY nombre");
     $ests->execute([$curso_id]);
     foreach ($ests->fetchAll(PDO::FETCH_ASSOC) as $e) {

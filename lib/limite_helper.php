@@ -35,6 +35,11 @@ if (!function_exists('limiteSuperado')) {
                 return true;
             }
             $db->query("INSERT INTO login_intentos (ip, email) VALUES (?, ?)", [$ip, $clave]);
+            // Cada descarga y aviso deja una fila: limpieza ocasional (antes
+            // solo se limpiaba con logins fallidos y la tabla crecía sin tope)
+            if (random_int(1, 200) === 1) {
+                $db->query("DELETE FROM login_intentos WHERE creado_en < now() - interval '1 day'");
+            }
         } catch (Throwable $e) {
             error_log('[límite] no disponible: ' . $e->getMessage());
         }

@@ -38,6 +38,9 @@ function negar(int $codigo, string $mensaje): never
 if (!$rol || !$uid) {
     negar(403, 'Necesitas iniciar sesión para ver un boletín.');
 }
+// Desde aquí no se escribe en la sesión: se libera su candado para que el
+// resto de pestañas del mismo usuario no esperen a que termine la descarga.
+session_write_close();
 
 // Límite: 60 boletines cada 10 minutos por cuenta (nadie normal llega ahí)
 require_once __DIR__ . '/lib/limite_helper.php';

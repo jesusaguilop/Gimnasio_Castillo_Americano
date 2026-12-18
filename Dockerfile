@@ -72,6 +72,10 @@ RUN printf '%s\n' \
     'ServerTokens Prod' \
     'ServerSignature Off' \
     'TraceEnable Off' \
+    '<IfModule mpm_prefork_module>' \
+    '    MaxConnectionsPerChild 500' \
+    '</IfModule>' \
+    'KeepAliveTimeout 3' \
     > /etc/apache2/conf-available/gca.conf \
     && a2enconf gca
 

@@ -30,6 +30,7 @@ if (!$estudiante) {
 
 /* ── Endpoint en vivo: períodos con boletín PUBLICADO por el admin ── */
 if (isset($_GET['poll'])) {
+    session_write_close();   // solo lee: no bloquear otras pestañas del padre
     header('Content-Type: application/json');
     $q = $conexion->prepare("SELECT id, periodo FROM boletines_pdf WHERE estudiante_id = ? AND year = ? AND publicado = TRUE ORDER BY periodo");
     $q->execute([$estudiante_id, $anio_activo]);
